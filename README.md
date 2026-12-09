@@ -1,15 +1,21 @@
-# Portafolio Isak, versión 22
+# Portafolio Isak
 
-## Recuperar el proyecto
+Sitio fotográfico y audiovisual de Isak, versión 22. El repositorio incluye el código, las fotos y los tres videos usados en la web. No requiere ChatGPT, Drive ni claves.
 
-Descomprime ambos ZIP en el mismo lugar. Los dos crean la carpeta `isak-portfolio`: combina las carpetas. No hay archivos duplicados. La primera parte trae el código, todas las fotos y un video; la segunda agrega los otros dos videos en `dist/media/`.
+## Clonar y ver
 
-Desde la carpeta `isak-portfolio`, ejecuta `python -m http.server 8000 --directory dist` (en Windows también puedes usar `py` en vez de `python`). Abre http://localhost:8000/. No necesitas cuenta, claves ni conexión externa para ver las imágenes y los videos.
+```sh
+git clone https://github.com/CaBsCrypto/isak-portfolio.git
+cd isak-portfolio
+python -m http.server 8000 --directory dist
+```
+
+Abre http://localhost:8000/. En Windows también puedes usar `py` en vez de `python`.
 
 ## Editar y publicar
 
-- `build.py`: contenido y generación de HTML y variantes de fotos.
-- `dist/carlos.css` y `dist/carlos.js`: diseño y comportamiento.
-- `dist/media/`: fotos, portadas y los tres videos usados en la web. No incluye los originales del Drive.
-- Para regenerar desde la raíz: `pip install -r requirements.txt`, luego `python build.py`.
-- Para publicar en un servicio de hosting estático, usa `dist` como carpeta de salida. Si subes el proyecto a GitHub, incluye el código y la carpeta `dist` en el mismo repositorio.
+- `build.py`: contenido y generación de HTML y variantes de fotos. Para regenerar, ejecuta `pip install -r requirements.txt` y después `python build.py`.
+- `dist/carlos.css` y `dist/carlos.js`: diseño y navegación.
+- `dist/media/`: medios listos para la web; no incluye originales del Drive.
+- `tests/`: pruebas de navegación, fotos y video.
+- Hosting estático: publica `dist` sin comando de build. Primero comprueba la URL temporal y coordina el cambio de DNS con quien administra `isak.cl`.
