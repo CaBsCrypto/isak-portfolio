@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Isak · pruebas de regresión</title>
+<pre id="results">Pruebas en curso…</pre>
+<script>
+const results = document.querySelector('#results');
+const cases = [];
+const stable = w => new Promise(resolve => w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+const assert = (pass, label) => { if(!pass) throw new Error(label); };
+async function run(path, width, height) {
+  const mobile=width<=700;
+  const f=document.createElement('iframe');
+  Object.assign(f.style,{width:width+'px',height:height+'px',display:'block',border:'0'});
+  f.src=path;
+  const loaded=new Promise(resolve=>f.addEventListener('load',resolve,{once:true}));
+  document.body.append(f);
+  try {
+    await loaded;
+    const w=f.contentWindow, d=w.document;
+    await stable(w);
+    const find=s=>d.querySelector(s);
+    const mast=find('.mast'), page=find('.page'), story=find('#retratos'), rail=find('#fila-retratos');
+    const top=()=>story.firstElementChild.getBoundingClientRect().top;
+    const pos=()=>mobile?page.scrollTop:w.scrollY;
+    const to=y=>(mobile?page:w).scrollTo({top:y,behavior:'instant'});
+    const baseline=top();
+    const initial=rail.scrollLeft;
+    assert(rail.scrollWidth>rail.clientWidth,'La galería tiene recorrido');
+    const drag=async(dx,dy)=>{
+      const el=rail.querySelector('.photo');
+      for(const [type,x,y] of [['pointerdown',285,540],['pointermove',285-dx,540-dy],['pointerup',285-dx,540-dy]]){
+        el.dispatchEvent(new w.PointerEvent(type,{bubbles:true,pointerType:'touch',isPrimary:true,
+          pointerId:7,clientX:x,clientY:y}));
+      }
+      await stable(w);
+    };
+    if(mobile)await drag(0,130);
+    else {to(130);await stable(w);}
+    assert(rail.scrollLeft>initial+90,'El gesto vertical mueve las fotos');
+    assert(Math.abs(top()-baseline)<=1,'La galería no baja al cambiar de foto');
+    const firstX=rail.scrollLeft;
+    if(mobile){
+      await drag(120,0);
+      assert(rail.scrollLeft>firstX+80,'El gesto horizontal mueve las fotos');
+      assert(Math.abs(top()-baseline)<=1,'El gesto lateral no baja la página');
+    }
+    find('.categories a[href="#gastronomia"]').click();
+    await stable(w);
+    assert(Math.abs(find('#gastronomia .series').getBoundingClientRect().top-mast.getBoundingClientRect().bottom)<=2,'El menú abre la categoría correcta');
+    find('.categories a[href="#video"]').click();
+    await stable(w);
+    const [first,second]=d.querySelectorAll('video');
+    assert(first.muted&&!first.paused&&first.playsInline,'Primer vídeo arranca en silencio');
+    to(pos()+Math.ceil(second.closest('.clip').offsetLeft*.9));
+    await stable(w);
+    assert(first.paused&&second.muted&&!second.paused,'Siguiente vídeo arranca y pausa el anterior');
+    find('.categories a[href="#sobre-mi"]').click();
+    await stable(w);
+    const p=find('.about-portrait img'), c=find('.about-copy'), rect=p.getBoundingClientRect();
+    assert(p.complete&&p.naturalWidth===720&&rect.bottom>0&&rect.top<height,'Retrato cargado y en pantalla');
+    assert(p.getBoundingClientRect().right<=width&&c.getBoundingClientRect().right<=width,'Foto y texto no desbordan');
+    if(mobile)assert(c.getBoundingClientRect().top>=rect.bottom,'Bio apilada en móvil');
+    assert(find('#cotizar a[href^="https://wa.me/56966881103"]'),'WhatsApp sin cambios');
+    return {case:path+' '+width,status:'OK',firstX,photo:rail.querySelector('img').currentSrc.split('/').at(-1)};
+  } catch(e){ return {case:path+' '+width,status:'FALLÓ',error:e.message}; }
+  finally{f.remove();}
+}
+(async()=>{
+  const baseline=new URLSearchParams(location.search).get('baseline');
+  const inputs=[['/',320,690],['/',390,760],['/',430,880],['/',1120,800]];
+  if(baseline?.startsWith('/_qa/'))inputs.unshift([baseline,390,760]);
+  for(const [path,w,h] of inputs){
+    cases.push(await run(path,w,h));
+    results.textContent=JSON.stringify(cases,null,2);
+  }
+  document.title=cases.every(c=>c.status==='OK')?'Isak · OK':'Isak · revisar';
+})();
+</script>
