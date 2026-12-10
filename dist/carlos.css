@@ -22,7 +22,8 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .series-head{position:relative;padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:.5rem}
 #galeria{position:absolute;top:0;left:0}
 .series-head h2,.contact h2{font-size:.96rem;line-height:1.25;font-weight:650;letter-spacing:.005em}
-.rail{display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);padding:3px var(--pad) .6rem;scrollbar-width:thin;scrollbar-color:#858585 var(--paper)}
+.rail{display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);padding:3px var(--pad) .6rem;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
 .rail:focus-visible{outline-offset:-2px}
 .postal{flex:none;width:min(calc(var(--photo-height) * .667),75vw);scroll-snap-align:start}
 .postal.wide{width:min(calc(var(--photo-height) * 1.5),84vw)}

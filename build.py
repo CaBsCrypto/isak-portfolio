@@ -87,7 +87,7 @@ bio_html = '\n'.join((
     f'<p class="about-close">{e(bio[-1])}</p>',
 ))
 Path('dist/index.html').write_text(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22"><script src="/carlos.js?v=22" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-rails"><script src="/carlos.js?v=22" defer></script></head>
 <body><div class="page"><div id="inicio"></div><a class="skip" href="#retratos">Saltar a las fotos</a>
 <header class="mast">
 <div class="mast-main"><a class="brand" href="#inicio">Isak<span>.</span></a>
