@@ -167,3 +167,32 @@ dialog img{margin:auto;width:auto;max-height:76dvh;object-fit:contain}
  .about-portrait{width:min(100%,84vw,23rem);margin-inline:auto}
  .about-copy{margin-inline:auto}
 }
+
+/* Marcas is an editorial grid, independent of the horizontal tour. */
+#marcas{min-block-size:0;border-bottom:1px solid var(--line)}
+#marcas .series{
+ position:static;display:block;block-size:auto;min-block-size:0;
+ inline-size:min(calc(100% - 96px),1104px);margin-inline:auto;
+ padding:36px 0 38px;border:0;touch-action:auto
+}
+#marcas .series-head{min-height:0;padding:0;margin-block-end:22px}
+#marcas h2{font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.04em}
+.brand-grid{
+ display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));
+ gap:16px;align-items:end
+}
+.brand-grid .postal{inline-size:auto;min-inline-size:0}
+.brand-grid .photo img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:900px){
+ #marcas .series{inline-size:min(calc(100% - 48px),650px);padding-block:28px}
+ #marcas .series-head{margin-block-end:18px}
+ #marcas h2{font-size:26px}
+ .brand-grid{gap:12px}
+}
+@media(max-width:600px){
+ #marcas .series{inline-size:calc(100% - 32px);padding-block:24px}
+ #marcas .series-head{margin-block-end:16px}
+ #marcas h2{font-size:24px}
+ .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .brand-grid .postal:first-child{grid-column:1/-1;inline-size:min(100%,300px);justify-self:center}
+}

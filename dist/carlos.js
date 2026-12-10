@@ -5,7 +5,7 @@
   const page=document.querySelector('.page');
   const sections=[...document.querySelectorAll('.story')];
   const root=document.documentElement;
-  const tours=sections.map(story=>({story,rail:story.querySelector('.rail'),max:0,travel:0,expected:0}));
+  const tours=sections.filter(story=>!story.classList.contains('story-brands')).map(story=>({story,rail:story.querySelector('.rail'),max:0,travel:0,expected:0}));
   const motion=()=>!pref.matches&&CSS.supports('height','100svh');
   const inTour=()=>root.classList.contains('scroll-tour');
   const innerScroll=()=>inTour()&&mobile.matches;
@@ -57,7 +57,7 @@
   page.addEventListener('pointerdown',e=>{
     if(!innerScroll()||e.pointerType!=='touch'||!e.isPrimary)return;
     skipClick=false;
-    const panel=e.target.closest('.series:not(.video-series)');
+    const panel=e.target.closest('.story:not(.story-brands) .series:not(.video-series)');
     if(!panel)return;
     const y=page.scrollTop;
     const header=mast.getBoundingClientRect().bottom;

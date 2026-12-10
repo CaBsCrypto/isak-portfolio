@@ -48,6 +48,9 @@ for i,(chapter,title,slug,alt,shape) in enumerate(photos,1):
     phone_size=(f'min(88vw,calc({phone_height} * 1.5))' if shape=='wide'
                 else f'min(84vw,calc({phone_height} * .667))')
     sizes=f'(max-width: 700px) {phone_size}, '+('550px' if shape=='wide' else '260px')
+    if chapter=='Marcas':
+        sizes=('(max-width: 600px) min(300px, calc(100vw - 32px)), (max-width: 900px) min(196px, calc((100vw - 84px) * .31818)), min(336px, calc((100vw - 144px) * .31818))'
+               if slug=='marea-azul' else '(max-width: 600px) calc((100vw - 52px) / 3), (max-width: 900px) min(140px, calc((100vw - 84px) / 4.4)), min(240px, calc((100vw - 144px) / 4.4))')
     photos_by_section[chapter].append(f'''<figure class="postal {shape}" id="foto-{i}">
 <a class="photo" href="{large}" data-title="{e(title,quote=True)}" aria-label="Ampliar: {e(title)}"><img width="{sw}" height="{sh}" src="{src}" srcset="{srcset}" sizes="{sizes}" {load} alt="{e(alt)}"></a></figure>''')
 videos=[
@@ -64,9 +67,12 @@ video_cards=''.join(f'''<li class="clip"><div class="clip-media {shape}">
 <div class="clip-info"><span id="{slug}-titulo">{e(title)}</span><span class="time">0:{seconds:02}</span></div></li>'''
 for slug,title,seconds,shape in videos)
 def section(slug,label,first):
-    return f'''<div class="story" id="{slug}"><section class="series" aria-labelledby="{slug}-titulo">
+    story_class='story story-brands' if slug=='marcas' else 'story'
+    gallery_class='brand-grid' if slug=='marcas' else 'rail photo-rail'
+    tabstop='' if slug=='marcas' else ' tabindex="0"'
+    return f'''<div class="{story_class}" id="{slug}"><section class="series" aria-labelledby="{slug}-titulo">
 <header class="series-head">{'<span id="galeria"></span>' if first else ''}<h2 id="{slug}-titulo">{e(label)}</h2></header>
-<div class="rail photo-rail" id="fila-{slug}" tabindex="0" role="region" aria-label="{e(label)}">{''.join(photos_by_section[label])}</div>
+<div class="{gallery_class}" id="fila-{slug}"{tabstop} role="region" aria-label="{e(label)}">{''.join(photos_by_section[label])}</div>
 </section></div>'''
 def whatsapp(text):
     return e('https://wa.me/56966881103?text='+quote(text,safe=''),quote=True)
@@ -87,7 +93,7 @@ bio_html = '\n'.join((
     f'<p class="about-close">{e(bio[-1])}</p>',
 ))
 Path('dist/index.html').write_text(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-rails"><script src="/carlos.js?v=22" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-brands"><script src="/carlos.js?v=22-brands" defer></script></head>
 <body><div class="page"><div id="inicio"></div><a class="skip" href="#retratos">Saltar a las fotos</a>
 <header class="mast">
 <div class="mast-main"><a class="brand" href="#inicio">Isak<span>.</span></a>
