@@ -49,8 +49,8 @@ for i,(chapter,title,slug,alt,shape) in enumerate(photos,1):
                 else f'min(84vw,calc({phone_height} * .667))')
     sizes=f'(max-width: 700px) {phone_size}, '+('550px' if shape=='wide' else '260px')
     if chapter=='Marcas':
-        sizes=('(max-width: 600px) min(300px, calc(100vw - 32px)), (max-width: 900px) min(196px, calc((100vw - 84px) * .31818)), min(336px, calc((100vw - 144px) * .31818))'
-               if slug=='marea-azul' else '(max-width: 600px) calc((100vw - 52px) / 3), (max-width: 900px) min(140px, calc((100vw - 84px) / 4.4)), min(240px, calc((100vw - 144px) / 4.4))')
+        sizes=('(min-width: 960px) and (hover: hover) and (pointer: fine) min(506px, calc((100vw - 120px) / 2)), (max-width: 600px) min(300px, calc(100vw - 32px)), (max-width: 900px) min(196px, calc((100vw - 84px) * .31818)), min(336px, calc((100vw - 144px) * .31818))'
+               if slug=='marea-azul' else '(min-width: 960px) and (hover: hover) and (pointer: fine) min(506px, calc((100vw - 120px) / 2)), (max-width: 600px) calc((100vw - 52px) / 3), (max-width: 900px) min(140px, calc((100vw - 84px) / 4.4)), min(240px, calc((100vw - 144px) / 4.4))')
     photos_by_section[chapter].append(f'''<figure class="postal {shape}" id="foto-{i}">
 <a class="photo" href="{large}" data-title="{e(title,quote=True)}" aria-label="Ampliar: {e(title)}"><img width="{sw}" height="{sh}" src="{src}" srcset="{srcset}" sizes="{sizes}" {load} alt="{e(alt)}"></a></figure>''')
 videos=[
@@ -93,7 +93,7 @@ bio_html = '\n'.join((
     f'<p class="about-close">{e(bio[-1])}</p>',
 ))
 Path('dist/index.html').write_text(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-brands"><script src="/carlos.js?v=22-brands" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-brands-pc"><script src="/carlos.js?v=22-brands-pc" defer></script></head>
 <body><div class="page"><div id="inicio"></div><a class="skip" href="#retratos">Saltar a las fotos</a>
 <header class="mast">
 <div class="mast-main"><a class="brand" href="#inicio">Isak<span>.</span></a>
