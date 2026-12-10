@@ -99,24 +99,6 @@
     if(e.pointerType&&e.pointerType!=='touch')return;
     e.preventDefault();e.stopPropagation();
   },true);
-  const brands=document.querySelector('#marcas');
-  const brandSlots=[...brands.querySelectorAll('.brand-grid .photo')];
-  const brandDesktop=matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
-  function syncBrands(){
-    if(!brandDesktop.matches||pref.matches)return;
-    const bounds=brands.getBoundingClientRect();
-    if(bounds.bottom<=0||bounds.top>=innerHeight)return;
-    const middle=innerHeight*.55;
-    const radius=clamp(innerHeight*.28,240);
-    const factors=brandSlots.map(slot=>{
-      const r=slot.getBoundingClientRect();
-      const t=1-clamp((Math.abs(r.top+r.height/2-middle)-16)/radius,1);
-      return (.88+.12*t*t*(3-2*t)).toFixed(4);
-    });
-    brandSlots.forEach((slot,i)=>{
-      if(slot.style.getPropertyValue('--brand-zoom')!==factors[i])slot.style.setProperty('--brand-zoom',factors[i]);
-    });
-  }
   const index=[...document.querySelectorAll('.categories a')];
   const dialog=document.querySelector('#zoom');
   const clips=document.querySelector('#clips');
@@ -130,7 +112,6 @@
     const header=mast.getBoundingClientRect().bottom;
     const tops=sectionTops();
     syncTour(header,tops);
-    syncBrands();
     const threshold=header+Math.min(innerHeight*.2,90);
     let section=sections[0];
     for(let i=0;i<tops.length&&tops[i]<=threshold;i++)section=sections[i];
@@ -220,6 +201,5 @@
   document.addEventListener('fullscreenchange',queue);
   pref.addEventListener('change',measure);
   mobile.addEventListener('change',measure);
-  brandDesktop.addEventListener('change',queue);
   measure();
 })();

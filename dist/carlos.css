@@ -196,15 +196,3 @@ dialog img{margin:auto;width:auto;max-height:76dvh;object-fit:contain}
  .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
  .brand-grid .postal:first-child{grid-column:1/-1;inline-size:min(100%,300px);justify-self:center}
 }
-
-/* PC: equal-size images, staggered in fixed slots. Touch layout stays unchanged. */
-@media (min-width: 960px) and (hover: hover) and (pointer: fine){
- #marcas .series{inline-size:min(calc(100% - 96px),1040px);padding-block:38px 44px}
- #marcas .series-head{margin-block-end:24px}
- #marcas .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
- #marcas .brand-grid .postal:nth-child(even){margin-block-start:clamp(48px,11svh,96px)}
- #marcas .brand-grid .photo{background:transparent}
-}
-@media (min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
- #marcas .brand-grid .photo img{transform:scale(var(--brand-zoom,1));transform-origin:center}
-}
