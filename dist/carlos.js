@@ -5,7 +5,7 @@
   const page=document.querySelector('.page');
   const sections=[...document.querySelectorAll('.story')];
   const root=document.documentElement;
-  const tours=sections.filter(story=>!story.classList.contains('story-brands')).map(story=>({story,rail:story.querySelector('.rail'),max:0,travel:0,expected:0}));
+  const tours=sections.map(story=>({story,rail:story.querySelector('.rail'),max:0,travel:0,expected:0}));
   const motion=()=>!pref.matches&&CSS.supports('height','100svh');
   const inTour=()=>root.classList.contains('scroll-tour');
   const innerScroll=()=>inTour()&&mobile.matches;
@@ -57,7 +57,7 @@
   page.addEventListener('pointerdown',e=>{
     if(!innerScroll()||e.pointerType!=='touch'||!e.isPrimary)return;
     skipClick=false;
-    const panel=e.target.closest('.story:not(.story-brands) .series:not(.video-series)');
+    const panel=e.target.closest('.story .series:not(.video-series)');
     if(!panel)return;
     const y=page.scrollTop;
     const header=mast.getBoundingClientRect().bottom;
@@ -101,6 +101,30 @@
   },true);
   const index=[...document.querySelectorAll('.categories a')];
   const dialog=document.querySelector('#zoom');
+  const brandLinks=[...document.querySelectorAll('#marcas .brand-rail .photo')];
+  const brandDesktop=matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
+  const brandNav=dialog.querySelector('.brand-view-nav');
+  const brandCount=brandNav.querySelector('.brand-view-count');
+  let brandIndex=-1;
+  function renderZoom(link){
+    const img=dialog.querySelector('img');
+    img.src=link.href;img.alt=link.querySelector('img').alt;
+    dialog.querySelector('h2').textContent=link.dataset.title;
+    if(brandIndex>=0)brandCount.textContent=(brandIndex+1)+' de '+brandLinks.length;
+  }
+  function brandStep(delta){
+    if(brandIndex<0||brandNav.hidden)return;
+    brandIndex=(brandIndex+delta+brandLinks.length)%brandLinks.length;
+    renderZoom(brandLinks[brandIndex]);
+  }
+  brandNav.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>brandStep(Number(button.dataset.step))));
+  dialog.addEventListener('keydown',event=>{
+    if(brandIndex<0||brandNav.hidden||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      brandStep(event.key==='ArrowRight'?1:-1);
+    }
+  });
   const clips=document.querySelector('#clips');
   const about=document.querySelector('#sobre-mi');
   const endPanel=document.querySelector('.end-panel');
@@ -169,9 +193,10 @@
     e.preventDefault();
     if(dialog.open)return;
     source=link;
-    const img=dialog.querySelector('img');
-    img.src=link.href;img.alt=link.querySelector('img').alt;
-    dialog.querySelector('h2').textContent=link.dataset.title;
+    brandIndex=brandDesktop.matches?brandLinks.indexOf(link):-1;
+    brandNav.hidden=brandIndex<0;
+    dialog.classList.toggle('brand-browser',brandIndex>=0);
+    renderZoom(link);
     dialog.showModal();queue();
   });
   dialog.addEventListener('click',e=>{
@@ -179,7 +204,7 @@
     const b=dialog.getBoundingClientRect();
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
   });
-  dialog.addEventListener('close',()=>{source?.focus({preventScroll:true});queue()});
+  dialog.addEventListener('close',()=>{brandIndex=-1;brandNav.hidden=true;dialog.classList.remove('brand-browser');source?.focus({preventScroll:true});queue()});
   clips.addEventListener('play',e=>players.forEach(v=>{if(v!==e.target&&!v.paused)v.pause()}),true);
   if('IntersectionObserver' in window){
     const warm=new IntersectionObserver(entries=>{

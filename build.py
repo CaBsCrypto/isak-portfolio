@@ -49,8 +49,7 @@ for i,(chapter,title,slug,alt,shape) in enumerate(photos,1):
                 else f'min(84vw,calc({phone_height} * .667))')
     sizes=f'(max-width: 700px) {phone_size}, '+('550px' if shape=='wide' else '260px')
     if chapter=='Marcas':
-        sizes=('(max-width: 600px) min(300px, calc(100vw - 32px)), (max-width: 900px) min(196px, calc((100vw - 84px) * .31818)), min(336px, calc((100vw - 144px) * .31818))'
-               if slug=='marea-azul' else '(max-width: 600px) calc((100vw - 52px) / 3), (max-width: 900px) min(140px, calc((100vw - 84px) / 4.4)), min(240px, calc((100vw - 144px) / 4.4))')
+        sizes='(max-width: 700px) 53vw, 27vw'
     photos_by_section[chapter].append(f'''<figure class="postal {shape}" id="foto-{i}">
 <a class="photo" href="{large}" data-title="{e(title,quote=True)}" aria-label="Ampliar: {e(title)}"><img width="{sw}" height="{sh}" src="{src}" srcset="{srcset}" sizes="{sizes}" {load} alt="{e(alt)}"></a></figure>''')
 videos=[
@@ -67,12 +66,10 @@ video_cards=''.join(f'''<li class="clip"><div class="clip-media {shape}">
 <div class="clip-info"><span id="{slug}-titulo">{e(title)}</span><span class="time">0:{seconds:02}</span></div></li>'''
 for slug,title,seconds,shape in videos)
 def section(slug,label,first):
-    story_class='story story-brands' if slug=='marcas' else 'story'
-    gallery_class='brand-grid' if slug=='marcas' else 'rail photo-rail'
-    tabstop='' if slug=='marcas' else ' tabindex="0"'
-    return f'''<div class="{story_class}" id="{slug}"><section class="series" aria-labelledby="{slug}-titulo">
+    gallery_class='rail photo-rail brand-rail' if slug=='marcas' else 'rail photo-rail'
+    return f'''<div class="story" id="{slug}"><section class="series" aria-labelledby="{slug}-titulo">
 <header class="series-head">{'<span id="galeria"></span>' if first else ''}<h2 id="{slug}-titulo">{e(label)}</h2></header>
-<div class="{gallery_class}" id="fila-{slug}"{tabstop} role="region" aria-label="{e(label)}">{''.join(photos_by_section[label])}</div>
+<div class="{gallery_class}" id="fila-{slug}" tabindex="0" role="region" aria-label="{e(label)}">{''.join(photos_by_section[label])}</div>
 </section></div>'''
 def whatsapp(text):
     return e('https://wa.me/56966881103?text='+quote(text,safe=''),quote=True)
@@ -80,20 +77,14 @@ meet=whatsapp("Hola, Isak. Vi tu portafolio. Me gustaría agendar una reunión p
 contact=whatsapp("Hola, Isak. Vi tu portafolio y me gustaría cotizar un proyecto de fotografía o video. Te cuento qué necesito:")
 nav=''.join(f'<a href="#{slug}">{e(label)}</a>' for slug,label in sections+[('video','Videos'),('sobre-mi','Sobre mí')])
 rows='\n'.join(section(slug,name,i==0) for i,(slug,name) in enumerate(sections))
-bio = ('Soy Carlos Araujo, publicista, fotógrafo y realizador audiovisual, radicado en Santiago de Chile.', 'Mi trabajo nace de la curiosidad por las personas, el movimiento, la estética y las distintas formas de contar historias a través de las imágenes.', 'Mi formación en publicidad me permite abordar cada proyecto desde una mirada tanto creativa como estratégica, entendiendo la fotografía y el lenguaje audiovisual como herramientas para comunicar, transmitir emociones y construir identidad.', 'Mi vínculo con la danza también ha influido en mi manera de observar, interpretar y capturar el mundo, desarrollando una sensibilidad especial por el movimiento, la expresión y la composición.', 'Actualmente, a través de ISAK, desarrollo proyectos visuales para personas, marcas y organizaciones, buscando un equilibrio entre la intención, la estética y la autenticidad.', 'Más que crear imágenes atractivas, me interesa crear imágenes con sentido.')
 # Embed the approved portrait so it does not rely on a separate asset request.
 with Image.open(Path('dist/media/isak-sobre-mi-960.webp')) as original:
     portrait = original.convert('L').resize((720, 900), Image.Resampling.LANCZOS)
     encoded = BytesIO()
     portrait.save(encoded, format='JPEG', quality=81, optimize=True, progressive=True)
     portrait_src = 'data:image/jpeg;base64,' + b64encode(encoded.getvalue()).decode('ascii')
-bio_html = '\n'.join((
-    f'<p class="about-lede">{e(bio[0])}</p>',
-    '<div class="about-body">' + '\n'.join(f'<p>{e(line)}</p>' for line in bio[1:-1]) + '</div>',
-    f'<p class="about-close">{e(bio[-1])}</p>',
-))
 Path('dist/index.html').write_text(f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=22-brands"><script src="/carlos.js?v=22-brands" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portafolio de Isak. Retratos, gastronomía, marcas, eventos y video."><title>Isak | Fotografía y video</title><link rel="stylesheet" href="/carlos.css?v=25-entrega"><script src="/carlos.js?v=25-entrega" defer></script></head>
 <body><div class="page"><div id="inicio"></div><a class="skip" href="#retratos">Saltar a las fotos</a>
 <header class="mast">
 <div class="mast-main"><a class="brand" href="#inicio">Isak<span>.</span></a>
@@ -109,9 +100,18 @@ Path('dist/index.html').write_text(f'''<!doctype html>
 </section></div>
 <section class="about" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
 <div class="about-inner">
+<header class="about-heading">
+<p class="about-label">Sobre mí</p>
+<h2 id="sobre-mi-titulo">Carlos Araujo</h2>
+<p class="about-lede">Publicista, fotógrafo y realizador audiovisual en Santiago de Chile.</p>
+</header>
 <figure class="about-portrait"><img src="{portrait_src}" width="720" height="900" alt="Retrato en blanco y negro de Carlos Araujo"></figure>
-<div class="about-copy"><h2 id="sobre-mi-titulo">Sobre mí</h2>
-{bio_html}
+<div class="about-copy">
+<div class="about-body">
+<p>Mi trabajo nace de la curiosidad por las personas y el movimiento. La danza marcó mi manera de mirar: me enseñó a observar el gesto, la expresión y la composición.</p>
+<p>En ISAK desarrollo proyectos visuales para personas, marcas y organizaciones. Mi formación en publicidad me ayuda a unir la intención de cada proyecto con su forma de contar una historia.</p>
+</div>
+<blockquote class="about-close">Más que crear imágenes atractivas, me interesa crear imágenes con sentido.</blockquote>
 </div>
 </div>
 </section>
@@ -121,5 +121,5 @@ Path('dist/index.html').write_text(f'''<!doctype html>
 <footer><span>Isak / Fotografía y video</span><a href="#inicio">Volver arriba</a></footer></div>
 </main>
 </div>
-<dialog aria-labelledby="zoom-title" id="zoom"><div class="zoom-head"><h2 id="zoom-title"></h2><form method="dialog"><button autofocus>Cerrar</button></form></div><img alt=""></dialog>
+<dialog aria-labelledby="zoom-title" id="zoom"><div class="zoom-head"><h2 id="zoom-title"></h2><form method="dialog"><button autofocus>Cerrar</button></form></div><nav class="brand-view-nav" aria-label="Navegar fotos de Marcas" hidden><button type="button" data-step="-1">Anterior</button><output class="brand-view-count" role="status" aria-live="polite"></output><button type="button" data-step="1">Siguiente</button></nav><img alt=""></dialog>
 </body></html>''',encoding='utf-8')

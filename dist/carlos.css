@@ -118,81 +118,82 @@ dialog img{margin:auto;width:auto;max-height:76dvh;object-fit:contain}
  .scroll-tour .clip{flex-basis:min(68vw,max(200px,calc((100svh - var(--header) - 115px)*1.77)),58rem)}
 }
 
-/* Editorial portrait and biography; intentionally outside the photo rails. */
+/* Isak / portrait-led closing chapter; separate from the gallery rails. */
 .about{
  scroll-margin-block-start:var(--header);
  border-block:1px solid var(--line);
- padding:clamp(2rem,6vw,5.5rem) var(--pad);
+ padding:clamp(2rem,5.1vw,4.75rem) var(--pad) clamp(2.5rem,6vw,5.5rem);
  background:var(--paper);
+ container:bio / inline-size;
 }
-.about{container:bio / inline-size}
 .about-inner{
- display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.35fr);
- align-items:center;gap:clamp(2rem,6vw,6rem);
- max-inline-size:68rem;margin-inline:auto
+ display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1fr);
+ grid-template-areas:"portrait heading" "portrait copy";
+ align-content:start;align-items:start;
+ column-gap:clamp(2.15rem,6.25vw,6.25rem);
+ row-gap:clamp(1.35rem,2.5vw,2.35rem);
+ max-inline-size:71rem;margin-inline:auto;
 }
-.about-portrait{margin:0;min-inline-size:0}
+.about-portrait{grid-area:portrait;min-inline-size:0;width:100%;max-inline-size:29rem}
 .about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
- .about-copy{
-  inline-size:100%;max-inline-size:39rem;min-inline-size:0;
-  padding:clamp(1.35rem,3.4vw,3.5rem);
-  background:#1b1b1b;border:1px solid #383838;border-top-color:#797979;
- }
- .about-copy h2{font-size:clamp(1.85rem,3.1vw,3rem);line-height:1.05;letter-spacing:-.05em;margin-block-end:1.1rem}
- .about-lede{
-  font-size:clamp(1.12rem,1.75vw,1.5rem);line-height:1.42;letter-spacing:-.018em;
-  font-weight:540;color:var(--ink);max-inline-size:39ch;
- }
- .about-body{margin-block-start:1.35rem;max-inline-size:56ch;color:var(--muted)}
- .about-body p{font-size:clamp(1rem,1.2vw,1.075rem);line-height:1.65;overflow-wrap:anywhere}
- .about-body p+p{margin-block-start:.95em}
- .about-close{
-  border-block-start:1px solid var(--line);
-  padding-block-start:1rem;margin-block-start:1.35rem;
-  font:italic clamp(1.18rem,1.85vw,1.6rem)/1.36 Georgia,serif;
-  color:var(--ink);text-wrap:pretty;
- }
+.about-heading{grid-area:heading;min-inline-size:0;padding-block-start:clamp(.25rem,1.25vw,1.25rem)}
+.about-label{
+ margin-block-end:clamp(.55rem,.9vw,.9rem);color:var(--muted);
+ font-size:.875rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;
+}
+.about-heading h2{
+ font-size:clamp(2.5rem,5.45vw,5.15rem);font-weight:740;line-height:1.02;
+ letter-spacing:-.058em;text-wrap:balance;
+}
+.about-lede{
+ margin-block-start:clamp(.65rem,1.35vw,1.25rem);
+ font-size:clamp(1.125rem,1.8vw,1.45rem);line-height:1.38;letter-spacing:-.012em;
+ font-weight:530;color:#e3e3e3;max-inline-size:35ch;
+}
+.about-copy{grid-area:copy;min-inline-size:0;align-self:start}
+.about-body{max-inline-size:47ch;color:var(--muted)}
+.about-body p{font-size:clamp(1rem,1.14vw,1.075rem);line-height:1.62}
+.about-body p+p{margin-block-start:.85em}
+.about-close{
+ max-inline-size:36ch;
+ border-block-start:1px solid var(--line);
+ padding-block-start:1.05rem;margin:clamp(1.2rem,2.7vw,2rem) 0 0;
+ font:italic clamp(1.2rem,1.85vw,1.5rem)/1.36 Georgia,serif;
+ color:var(--ink);text-wrap:pretty;
+}
 @media (max-width:700px){
  .about{scroll-margin-block-start:0;scroll-snap-align:start}
- .about-inner{grid-template-columns:minmax(0,1fr);gap:1.45rem}
- .about-portrait{width:min(84vw,23rem);margin-inline:auto}
- .about-copy{margin-inline:auto}
+ .about-inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "portrait" "copy";gap:1.4rem}
+ .about-heading{padding-block-start:0}
+ .about-portrait{max-inline-size:26rem}
+}
+@container bio (max-width:41rem){
+ .about-inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "portrait" "copy";gap:1.4rem;max-inline-size:34rem}
+ .about-heading{padding-block-start:0}
+ .about-portrait{max-inline-size:26rem}
 }
 
 
-/* The bio adapts to the width it is given, including inside a narrow embed.
-   Keep the viewport fallback above for browsers without container queries. */
-@container bio (max-width: 37rem){
- .about-inner{grid-template-columns:minmax(0,1fr);gap:1.45rem}
- .about-portrait{width:min(100%,84vw,23rem);margin-inline:auto}
- .about-copy{margin-inline:auto}
+/* Same rail, section framing, and sticky transition as the other photo series. */
+#marcas .brand-rail .photo img{height:auto;aspect-ratio:2/3}
+@media(min-width:701px){
+ #marcas .brand-rail .postal{width:min(clamp(220px,27vw,535px),max(136px,calc((100svh - var(--header) - 125px)*.667)))}
 }
+.brand-view-nav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand-view-nav button{min-height:44px;padding:.35rem .75rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.brand-view-nav button:hover{border-color:var(--muted)}
+.brand-view-count{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+dialog.brand-browser img{max-height:min(73dvh,calc(92dvh - 120px));width:auto}
 
-/* Marcas is an editorial grid, independent of the horizontal tour. */
-#marcas{min-block-size:0;border-bottom:1px solid var(--line)}
-#marcas .series{
- position:static;display:block;block-size:auto;min-block-size:0;
- inline-size:min(calc(100% - 96px),1104px);margin-inline:auto;
- padding:36px 0 38px;border:0;touch-action:auto
-}
-#marcas .series-head{min-height:0;padding:0;margin-block-end:22px}
-#marcas h2{font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.04em}
-.brand-grid{
- display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));
- gap:16px;align-items:end
-}
-.brand-grid .postal{inline-size:auto;min-inline-size:0}
-.brand-grid .photo img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
-@media(max-width:900px){
- #marcas .series{inline-size:min(calc(100% - 48px),650px);padding-block:28px}
- #marcas .series-head{margin-block-end:18px}
- #marcas h2{font-size:26px}
- .brand-grid{gap:12px}
-}
-@media(max-width:600px){
- #marcas .series{inline-size:calc(100% - 32px);padding-block:24px}
- #marcas .series-head{margin-block-end:16px}
- #marcas h2{font-size:24px}
- .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .brand-grid .postal:first-child{grid-column:1/-1;inline-size:min(100%,300px);justify-self:center}
+/* The sticky header and video controls must both fit on short landscape screens. */
+@media(orientation:landscape) and (max-height:500px) and (max-width:1100px){
+ #video .video-series{
+  display:grid;grid-template-rows:auto minmax(0,1fr);
+ }
+ #video .clips{
+  align-self:start;min-inline-size:0;
+ }
+ #video .clip{
+  flex-basis:min(80vw,calc((100svh - var(--header) - 90px) * 16 / 9));
+ }
 }
